@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <script>
-(function(){var s;try{s=localStorage.getItem('theme')}catch(e){}
-var d=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-document.documentElement.dataset.theme=d;document.documentElement.classList.add('js')})()
+(function(){var s,r=document.documentElement;try{s=localStorage.getItem('theme')}catch(e){}
+r.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js');
+// the page stays covered until its opening can play (shared/ready.js); this lifts the cover in any case
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('hold');window.__gate=setTimeout(function(){r.classList.remove('hold')},4000)}})()
 </script>
 <link rel="icon" href="/dreamskinlasers-preview/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/dreamskinlasers-preview/favicon.png">

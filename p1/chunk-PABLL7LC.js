@@ -1,0 +1,1 @@
+function c(n,u=.6){let r=1,o=0,e=0,f=0,s=0,a=0,t=!1;return l=>{if(t||l>120||(l>21&&e++,++o<45))return;let i=e;if(o=e=0,i<14){f=0,++s>8&&(t=!0);return}s=0,!(++f<2)&&(f=0,a||=i,r>u?n(r=Math.max(u,r-.15)):(t=!0,i>a*.8&&n(r=1)))}}export{c as a};
